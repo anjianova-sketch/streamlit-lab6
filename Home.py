@@ -1,10 +1,12 @@
 import streamlit as st
-
+from auth import check_password
 st.set_page_config(
     page_title="Персональный дашборд",
     layout="wide"
 )
-
+if not check_password():
+    st.stop()
+    
 st.title("Персональный дашборд")
 
 st.write(

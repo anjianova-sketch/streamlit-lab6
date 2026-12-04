@@ -3,6 +3,7 @@ import plotly.express as px
 import streamlit as st
 import pickle
 
+from auth import check_password
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder
@@ -20,7 +21,8 @@ st.set_page_config(
     page_title="ML в Streamlit",
     layout="wide"
 )
-
+if not check_password():
+    st.stop()
 
 # Наборы данных
 DATASETS = {

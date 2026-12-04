@@ -3,7 +3,10 @@ from contextlib import closing
 from pathlib import Path
 
 import streamlit as st
+from auth import check_password
 
+if not check_password():
+    st.stop()
 
 # Путь к базе данных
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "notes.db"

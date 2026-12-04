@@ -2,6 +2,10 @@ import pandas as pd
 import requests
 import streamlit as st
 
+from auth import check_password
+
+if not check_password():
+    st.stop()
 
 st.title("Прогноз погоды")
 
